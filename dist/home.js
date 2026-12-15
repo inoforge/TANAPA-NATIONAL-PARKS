@@ -2,6 +2,8 @@
   'use strict';
   const $ = (q,root=document) => root.querySelector(q);
   const $$ = (q,root=document) => [...root.querySelectorAll(q)];
+  const guide=document.body.dataset.guide;
+  const guidePath=id=>'/parks/'+id+'/';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ease = 'cubic-bezier(.19,.72,.2,1)';
   const icon = id => '<svg aria-hidden="true" class="icon"><use href="#'+id+'"/></svg>';
@@ -40,7 +42,7 @@
     $$('.hero h1 .letter').forEach((letter,index)=>move(letter,[
       {opacity:0,transform:'translateY(.18em)',filter:'blur(10px)'},
       {opacity:1,transform:'translateY(0)',filter:'blur(0)'}
-    ],1030,230+95*index));
+    ],1030,230+(guide?70:95)*index));
   }
   function reveal(section){
     section.style.opacity='';
@@ -74,7 +76,7 @@
     };
     function watch(){
       observer?.disconnect();
-      const threshold=Math.min(.35,.35*innerHeight/section.offsetHeight);
+      const threshold=guide?Math.min(.18,.14*innerHeight/section.offsetHeight):Math.min(.35,.35*innerHeight/section.offsetHeight);
       observer=new IntersectionObserver(entries=>{
         if(entries.some(e=>e.intersectionRatio>=threshold)) show();
       },{threshold});
@@ -123,90 +125,93 @@
 
   // The hero advances only on a click, a swipe or an arrow key.
   const scenes=$$('.scene'), dots=$$('.dots button'), places=['tarangire','kilimanjaro','serengeti'];
-  let scene=0;
-  function chooseScene(i){
-    const next=wrap(i,scenes.length);
-    if(next===scene)return;
-    scene=next;
-    scenes.forEach((el,i)=>{
-      el.classList.toggle('active',i===scene);
-      el.setAttribute('aria-hidden',i!==scene);
-      dots[i].setAttribute('aria-pressed',i===scene);
+  let showAnimal;
+  if(!guide){
+    let scene=0;
+    function chooseScene(i){
+      const next=wrap(i,scenes.length);
+      if(next===scene)return;
+      scene=next;
+      scenes.forEach((el,i)=>{
+        el.classList.toggle('active',i===scene);
+        el.setAttribute('aria-hidden',i!==scene);
+        dots[i].setAttribute('aria-pressed',i===scene);
+      });
+      hero.classList.toggle('alternate',scene!==0);
+      const park=byId(places[scene]);
+      $('#location').href=guidePath(park.id);
+      $('#location span').textContent=park.name+' National Park';
+      rise($('#location'),100,8,720);
+      plates.forEach(plate=>move(plate,[{transform:'scale(1.045)'},{transform:'scale(1)'}],1900));
+    }
+    $('.slideshow .prev').onclick=()=>chooseScene(scene-1);
+    $('.slideshow .next').onclick=()=>chooseScene(scene+1);
+    dots.forEach((dot,i)=>dot.onclick=()=>chooseScene(i));
+    hero.addEventListener('keydown',e=>{
+      if(['ArrowLeft','ArrowRight'].includes(e.key)){
+        e.preventDefault();chooseScene(scene+(e.key==='ArrowRight'?1:-1));
+      }
     });
-    hero.classList.toggle('alternate',scene!==0);
-    const park=byId(places[scene]);
-    $('#location').dataset.park=park.id;
-    $('#location span').textContent=park.name+' National Park';
-    rise($('#location'),100,8,720);
-    plates.forEach(plate=>move(plate,[{transform:'scale(1.045)'},{transform:'scale(1)'}],1900));
-  }
-  $('.slideshow .prev').onclick=()=>chooseScene(scene-1);
-  $('.slideshow .next').onclick=()=>chooseScene(scene+1);
-  dots.forEach((dot,i)=>dot.onclick=()=>chooseScene(i));
-  hero.addEventListener('keydown',e=>{
-    if(['ArrowLeft','ArrowRight'].includes(e.key)){
-      e.preventDefault();chooseScene(scene+(e.key==='ArrowRight'?1:-1));
-    }
-  });
-  let swipe;
-  hero.addEventListener('touchstart',e=>swipe=e.touches[0],{passive:true});
-  hero.addEventListener('touchend',e=>{
-    if(!swipe)return;
-    const touch=e.changedTouches[0],dx=touch.clientX-swipe.clientX,dy=touch.clientY-swipe.clientY;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.8)chooseScene(scene+(dx<0?1:-1));
-    swipe=null;
-  },{passive:true});
+    let swipe;
+    hero.addEventListener('touchstart',e=>swipe=e.touches[0],{passive:true});
+    hero.addEventListener('touchend',e=>{
+      if(!swipe)return;
+      const touch=e.changedTouches[0],dx=touch.clientX-swipe.clientX,dy=touch.clientY-swipe.clientY;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.8)chooseScene(scene+(dx<0?1:-1));
+      swipe=null;
+    },{passive:true});
 
-  const reel=$('.park-reel');
-  const highlights=['serengeti','kilimanjaro','tarangire','ruaha','mahale','nyerere','lake-manyara'];
-  for(const id of highlights){
-    const park=byId(id);
-    const tile=document.createElement('button');
-    tile.className='destination';
-    tile.dataset.park=id;
-    tile.setAttribute('aria-haspopup','dialog');
-    tile.innerHTML='<span class="art wipe"><img loading="lazy" src="assets/'+park.image+'.webp" alt=""></span>'+
-      '<span class="display">'+park.name+'</span><small>'+park.caption+'</small>';
-    reel.append(tile);
-  }
-  function advance(dir) {
-    const step=reel.children[1].offsetLeft-reel.firstElementChild.offsetLeft;
-    const limit=reel.scrollWidth-reel.clientWidth;
-    let next=reel.scrollLeft+dir*step;
-    if(dir>0 && reel.scrollLeft>=limit-3)next=0;
-    if(dir<0 && reel.scrollLeft<=3)next=limit;
-    reel.scrollTo({left:next,behavior:reduced.matches?'instant':'smooth'});
-  }
-  $('.park-tools .prev').onclick=()=>advance(-1);
-  $('.park-tools .next').onclick=()=>advance(1);
-
-  const animalPhoto=$('#animal-photo');
-  const ticks=Array.from({length:48},(_,i)=>'<path d="M42 1v8" transform="rotate('+i*7.5+' 42 42)"/>').join('');
-  function showAnimal(i,animate=true) {
-    const a=wildlife[i];
-    $$('.animals button').forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i));
-    animalPhoto.src='assets/'+a.photo;
-    animalPhoto.alt=a.alt;
-    $('#animal-name').textContent=a.name;
-    $('#swahili').textContent=a.sw;
-    $('#animal-text').textContent=a.text;
-    $('#species').innerHTML='<div><dt>Scientific name</dt><dd><i>'+a.species+'</i></dd></div><div><dt>Habitat</dt><dd>'+a.habitat+'</dd></div>';
-    $('#animal-links').innerHTML=i===0 ?
-      '<a class="story-link" href="elephant/"><span class="play"><svg class="ticks" viewBox="0 0 84 84" aria-hidden="true">'+ticks+'</svg>'+icon('play')+'</span><span>Elephant story<small>7-minute audio guide</small></span></a>':
-      '<button data-park="'+a.park+'">Explore '+byId(a.park).name+' National Park</button>';
-    if(animate){
-      move(animalPhoto,[{opacity:0,transform:'scale(1.13)'},{opacity:1,transform:'scale(1)'}],900);
-      rise($('.wild-info'),0,16,720);
+    const reel=$('.park-reel');
+    const highlights=['serengeti','kilimanjaro','tarangire','ruaha','mahale','nyerere','lake-manyara'];
+    for(const id of highlights){
+      const park=byId(id);
+      const tile=document.createElement('a');
+      tile.className='destination';
+      tile.href=guidePath(id);
+      tile.innerHTML='<span class="art wipe"><img loading="lazy" src="assets/'+park.image+'.webp" alt=""></span>'+
+        '<span class="display">'+park.name+'</span><small>'+park.caption+'</small>';
+      reel.append(tile);
     }
-    schedule();
+    function advance(dir) {
+      const step=reel.children[1].offsetLeft-reel.firstElementChild.offsetLeft;
+      const limit=reel.scrollWidth-reel.clientWidth;
+      let next=reel.scrollLeft+dir*step;
+      if(dir>0 && reel.scrollLeft>=limit-3)next=0;
+      if(dir<0 && reel.scrollLeft<=3)next=limit;
+      reel.scrollTo({left:next,behavior:reduced.matches?'instant':'smooth'});
+    }
+    $('.park-tools .prev').onclick=()=>advance(-1);
+    $('.park-tools .next').onclick=()=>advance(1);
+
+    const animalPhoto=$('#animal-photo');
+    const ticks=Array.from({length:48},(_,i)=>'<path d="M42 1v8" transform="rotate('+i*7.5+' 42 42)"/>').join('');
+    showAnimal=function(i,animate=true) {
+      const a=wildlife[i];
+      $$('.animals button').forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i));
+      animalPhoto.src='assets/'+a.photo;
+      animalPhoto.alt=a.alt;
+      $('#animal-name').textContent=a.name;
+      $('#swahili').textContent=a.sw;
+      $('#animal-text').textContent=a.text;
+      $('#species').innerHTML='<div><dt>Scientific name</dt><dd><i>'+a.species+'</i></dd></div><div><dt>Habitat</dt><dd>'+a.habitat+'</dd></div>';
+      $('#animal-links').innerHTML=i===0 ?
+        '<a class="story-link" href="elephant/"><span class="play"><svg class="ticks" viewBox="0 0 84 84" aria-hidden="true">'+ticks+'</svg>'+icon('play')+'</span><span>Elephant story<small>7-minute audio guide</small></span></a>':
+        '<a class="editor-link" href="'+guidePath(a.park)+'">Explore '+byId(a.park).name+' National Park</a>';
+      if(animate){
+        move(animalPhoto,[{opacity:0,transform:'scale(1.13)'},{opacity:1,transform:'scale(1)'}],900);
+        rise($('.wild-info'),0,16,720);
+      }
+      schedule();
+    }
+    wildlife.forEach((a,i)=>{
+      const btn=document.createElement('button');
+      btn.textContent=a.name;
+      btn.onclick=()=>showAnimal(i);
+      $('.animals').append(btn);
+    });
+    const animalNumber=Number(new URLSearchParams(location.search).get('animal'));
+    showAnimal(wildlife[animalNumber]?animalNumber:0,false);
   }
-  wildlife.forEach((a,i)=>{
-    const btn=document.createElement('button');
-    btn.textContent=a.name;
-    btn.onclick=()=>showAnimal(i);
-    $('.animals').append(btn);
-  });
-  showAnimal(0,false);
 
   // Native dialogs keep keyboard focus inside the open guide.
   const directory=$('#directory'),search=$('#search');
@@ -250,6 +255,7 @@
   function visit(section){
     close();
     const target=document.getElementById(section);
+    if(!target){location.assign('/#'+section);return}
     target.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
     history.pushState(null,'','#'+section);
   }
@@ -266,43 +272,19 @@
     mark.classList.toggle('current',active);
     return mark;
   }
-  function parkDetail(park){
-    const visual=$('.park-visual');
-    if(park.image){
-      const img=new Image();
-      img.src='assets/'+park.image+'.webp';
-      img.alt=park.caption;
-      visual.replaceChildren(img);
-    } else {
-      const map=document.createElement('div');
-      map.className='country';
-      map.setAttribute('role','img');
-      map.setAttribute('aria-label',park.name+' in Tanzania');
-      map.append(marker(park,true));
-      visual.replaceChildren(map);
-    }
-    $('#region').textContent=park.terrain+' · National park';
-    $('#park-name').textContent=park.name;
-    $('#park-notes').textContent=park.notes;
-    $('#highlight').textContent=park.highlight;
-    $('#park-site').href='https://www.tanzaniaparks.go.tz/nationalparks/'+park.slug;
-    if(!directory.open) {
-      filter='All';parkQuery.value='';populate();
-    }
-    open('park');
-    move(visual,[{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0)'}],740);
-  }
-  $('#return').onclick=()=>open('directory',false);
+  function parkDetail(park){location.assign(guidePath(park.id))}
   const matches=(input,str)=>input.value.toLowerCase().trim().split(/\s+/).every(t=>str.toLowerCase().includes(t));
   const parkKeywords=p=>[p.name,'National Park',p.terrain,p.notes,p.highlight].join(' ');
   let filter='All';
   const map=$('.country',directory);
   const mapped=$('#mapped-park');
   function result(title,category,action){
-    const b=document.createElement('button');
+    const b=document.createElement(typeof action==='string'?'a':'button');
     const t=document.createElement('span'),hint=document.createElement('small');
     t.textContent=title;hint.textContent=category;
-    b.append(t,hint);b.onclick=action;
+    b.append(t,hint);
+    if(typeof action==='string')b.href=action;
+    else b.onclick=action;
     return b;
   }
   function populate(){
@@ -320,11 +302,11 @@
     }
     for(const [i,park] of group.entries()){
       const pin=marker(park);
-      const b=result(park.name,park.terrain,()=>parkDetail(park));
+      const b=result(park.name,park.terrain,guidePath(park.id));
       const activate=()=>select(park,pin);
       b.onfocus=activate;b.onmouseenter=activate;pin.onmouseenter=activate;pin.onfocus=activate;
       map.append(pin);list.append(b);
-      if(i===0)activate();
+      if(i===0||park.id===guide)activate();
     }
     list.scrollTop=0;
   }
@@ -337,14 +319,18 @@
     b.textContent=label;b.onclick=()=>{filter=label;populate()};
     $('.filters').append(b);
   }
+  const localSections=guide?$$('.chapters a').map(a=>({
+    name:a.textContent,category:byId(guide).name,keywords:byId(guide).name+' '+a.dataset.words,action:()=>visit(a.hash.slice(1))
+  })):[];
   const entries=[
     {name:'All national parks',category:'Directory',keywords:'Tanzania map parks locations',action:()=>open('directory')},
-    {name:'Elephant story',category:'Audio guide',keywords:'listen audio 7 minute field guide tembo',action:()=>location.assign('elephant/')},
+    ...localSections,
+    {name:'Elephant story',category:'Audio guide',keywords:'listen audio 7 minute field guide tembo',action:()=>location.assign('/elephant/')},
     {name:'Plan your visit',category:'Travel',keywords:'fees cost reservations rates camping park rules permits seasons when weather accommodation bookings tariffs entry',action:()=>visit('visit')},
-    {name:'Wildlife',category:'Field guide',keywords:'animals nature',action:()=>visit('wildlife')},
+    {name:'Wildlife',category:'Field guide',keywords:'animals nature',action:()=>guide?location.assign('/#wildlife'):visit('wildlife')},
     {name:'Conservation',category:'TANAPA',keywords:'wildlife routes communities protection',action:()=>visit('conservation')},
-    ...wildlife.map((a,i)=>({name:a.name,category:'Wildlife',keywords:[a.text,a.sw,a.species,a.habitat].join(' '),action:()=>{showAnimal(i);visit('wildlife')}})),
-    ...parks.map(p=>({name:p.name,category:'National park',keywords:parkKeywords(p),action:()=>parkDetail(p)}))
+    ...wildlife.map((a,i)=>({name:a.name,category:'Wildlife',keywords:[a.text,a.sw,a.species,a.habitat].join(' '),action:()=>{if(guide)location.assign('/?animal='+i+'#wildlife');else{showAnimal(i);visit('wildlife')}}})),
+    ...parks.map(p=>({name:p.name,category:'National park',keywords:parkKeywords(p),action:guidePath(p.id)}))
   ];
   function find(){
     const term=siteQuery.value.toLowerCase().trim();
@@ -361,12 +347,12 @@
     $('input',d).onkeydown=e=>{
       if(!['ArrowDown','Enter'].includes(e.key))return;
       e.preventDefault();
-      const first=$('.results button',d);
+      const first=$('.results :is(button,a)',d);
       if(e.key==='ArrowDown')first?.focus();
       else first?.click();
     };
   }
-  for(const c of credits){
+  for(const c of guide ? [] : credits){
     const li=document.createElement('li');
     const link=(url,text)=>{
       const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=text;return a;
@@ -379,7 +365,30 @@
     schedule();
   }));
 
+  if(guide){
+    const bar=$('.chapter-bar'), nav=$('.chapters'), toggle=$('#jump');
+    const anchors=$$('a',nav), chapters=anchors.map(a=>document.getElementById(a.hash.slice(1)));
+    const dropdown=state=>{
+      toggle.setAttribute('aria-expanded',state);
+      bar.classList.toggle('expanded',state);
+    };
+    toggle.onclick=()=>dropdown(!bar.classList.contains('expanded'));
+    document.addEventListener('click',e=>{ if(!toggle.contains(e.target))dropdown(false) });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('expanded')){dropdown(false);toggle.focus()}});
+    bar.addEventListener('focusout',e=>{if(!bar.contains(e.relatedTarget))dropdown(false)});
+    let current;
+    function follow(){
+      const limit=bar.offsetHeight+Math.min(130,innerHeight*.23);
+      const index=chapters.reduce((n,el,i)=>el.getBoundingClientRect().top<=limit?i:n,-1);
+      if(index===current)return;
+      current=index;
+      anchors.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+      $('span',toggle).textContent=anchors[index]?.textContent||'Park guide';
+    }
+    follow();addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);
+    document.addEventListener('toggle',follow,true);
+  }
   $$('.reveal').forEach(prepareSection);
-  const ready=Promise.allSettled([document.fonts.ready,scenes[0].decode(),$('.subject img').decode()]);
+  const ready=Promise.allSettled([document.fonts.ready,scenes[0].decode(),$('.subject img')?.decode()]);
   Promise.race([ready,new Promise(done=>setTimeout(done,2200))]).then(()=>requestAnimationFrame(start));
 })();

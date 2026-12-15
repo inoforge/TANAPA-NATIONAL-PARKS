@@ -66,10 +66,10 @@
         </button>
       </header>
       <div class="hero-tools">
-        <button id="location" data-park="tarangire" aria-haspopup="dialog">
+        <a id="location" href="/parks/tarangire/">
           <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
           <span aria-live="polite">Tarangire National Park</span>
-        </button>
+        </a>
         <a class="pill explore label" href="#parks">
           <span class="seal"><svg class="icon" aria-hidden="true"><use href="#compass"/></svg></span>
           Explore parks
@@ -187,21 +187,13 @@
           <label class="input-box"><svg class="icon"><use href="#magnify"/></svg><input type="search" aria-label="Find a national park" placeholder="Find a park or wildlife" autocomplete="off"></label>
           <div class="filters" role="group" aria-label="Filter by landscape"></div>
           <div class="result-head"><p class="result-count" aria-live="polite"></p><button id="view-mode" type="button">Show map</button></div>
-          <div class="results"></div>
+          <div class="results"><a href="/parks/arusha/"><span>Arusha</span><small>Mountains</small></a><a href="/parks/burigi-chato/"><span>Burigi-Chato</span><small>Water</small></a><a href="/parks/gombe/"><span>Gombe</span><small>Forest</small></a><a href="/parks/ibanda-kyerwa/"><span>Ibanda-Kyerwa</span><small>Savanna</small></a><a href="/parks/katavi/"><span>Katavi</span><small>Savanna</small></a><a href="/parks/kilimanjaro/"><span>Kilimanjaro</span><small>Mountains</small></a><a href="/parks/kitulo/"><span>Kitulo</span><small>Mountains</small></a><a href="/parks/lake-manyara/"><span>Lake Manyara</span><small>Water</small></a><a href="/parks/mahale/"><span>Mahale Mountains</span><small>Forest</small></a><a href="/parks/mikumi/"><span>Mikumi</span><small>Savanna</small></a><a href="/parks/mkomazi/"><span>Mkomazi</span><small>Savanna</small></a><a href="/parks/nyerere/"><span>Nyerere</span><small>Water</small></a><a href="/parks/ruaha/"><span>Ruaha</span><small>Savanna</small></a><a href="/parks/rubondo/"><span>Rubondo Island</span><small>Water</small></a><a href="/parks/rumanyika-karagwe/"><span>Rumanyika-Karagwe</span><small>Forest</small></a><a href="/parks/saadani/"><span>Saadani</span><small>Water</small></a><a href="/parks/saanane/"><span>Saanane Island</span><small>Water</small></a><a href="/parks/serengeti/"><span>Serengeti</span><small>Savanna</small></a><a href="/parks/tarangire/"><span>Tarangire</span><small>Savanna</small></a><a href="/parks/udzungwa/"><span>Udzungwa Mountains</span><small>Forest</small></a><a href="/parks/ugalla-river/"><span>Ugalla River</span><small>Water</small></a></div>
         </div>
         <div class="map-panel">
           <div class="country" role="group" aria-label="Park locations"></div>
           <button id="mapped-park"></button>
         </div>
       </div>
-    </div>
-  </dialog>
-  <dialog id="park" aria-labelledby="park-name">
-    <div class="dialog-body"><header><button class="text-link" id="return"><svg class="icon"><use href="#map-mark"/></svg>All parks</button></header>
-      <article class="detail">
-        <div class="park-visual"></div>
-        <div class="park-copy"><p class="label rust" id="region"></p><h2 id="park-name"></h2><p id="park-notes"></p><p id="highlight"></p><a class="editor-link" id="park-site" href="https://www.tanzaniaparks.go.tz/nationalparks" target="_blank" rel="noopener">Official park information</a></div>
-      </article>
     </div>
   </dialog>
   <dialog id="credits" aria-labelledby="credits-title">

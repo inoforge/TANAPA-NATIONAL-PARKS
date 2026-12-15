@@ -432,7 +432,8 @@ dialog h3 { font-size: clamp(29px, 3.5vw, 42px); line-height: 1.04 }
   color: var(--body);
   margin-top: 16px;
 }
-.park-info p { min-height: 8.75em }
+.park-info p { min-height: 7em }
+#park-link { display:inline-block; margin-top:15px; font-weight:500; font-size:14px; border-bottom:1px solid currentColor }
 .park-arrows { margin-top: 28px; display: flex; gap: 20px; align-items: center }
 .park-arrows button { border: 1px solid var(--hairline); border-radius: 50%; width: 44px; height: 44px }
 .park-arrows .icon { width: 18px }

@@ -22,6 +22,9 @@
     markers.forEach((marker, i) => marker.setAttribute('aria-pressed', i === currentPark));
     one('#park-title').textContent = markers[currentPark].textContent + ' National Park';
     one('#park-description').textContent = parks[currentPark];
+    const name = markers[currentPark].textContent;
+    one('#park-link').href = '/parks/' + name.toLowerCase() + '/';
+    one('#park-link').textContent = 'Explore ' + name;
     one('#park-page').textContent = '0' + (currentPark + 1) + ' / 0' + markers.length;
   }
   markers.forEach((marker, i) => marker.addEventListener('click', () => choosePark(i)));
