@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a broken link, site problem or public photo credit correction.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. For vulnerabilities, private rights concerns or removal requests, follow the [reporting guide](https://github.com/inoforge/tanapa-national-parks/blob/main/SECURITY.md).
+  - type: dropdown
+    id: category
+    attributes:
+      label: Type of problem
+      options:
+        - Broken link or missing file
+        - Display, navigation or animation
+        - Map, search or audio
+        - Accessibility
+        - Photo credit or attribution
+        - Build or deployment
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Page URL or file path
+      description: Include the affected site or branch and the date you observed the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For a broken link, give the link text and destination. For a photo, describe the image or give its filename.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: For credit corrections, include the creator, original source, licence and requested wording.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and supporting details
+      description: Add the browser, device, screen size or Python version if relevant. Remove private information from logs and screenshots.

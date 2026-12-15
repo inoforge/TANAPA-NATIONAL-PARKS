@@ -1,0 +1,53 @@
+name: Park data fix
+description: Correct a park name, map marker or visitor information.
+title: "[Park] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Omit personal details and precise locations of sensitive wildlife.
+        For private concerns, follow the [reporting guide](https://github.com/inoforge/tanapa-national-parks/blob/main/SECURITY.md).
+  - type: input
+    id: park
+    attributes:
+      label: Park and affected page
+      placeholder: "Serengeti — https://inoforge.github.io/tanapa-national-parks/parks/serengeti/"
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Which part needs a correction?
+      options:
+        - Name, summary or directory
+        - Map or location
+        - Wildlife
+        - Attractions
+        - Activities
+        - Accommodation
+        - Getting there
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What does the guide currently say or show?
+      description: Quote the relevant text or describe the marker.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change?
+      description: Include seasonal limits and effective dates if they matter.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Source and date checked
+      description: Link the relevant TANAPA page or other reliable reference. For a PDF, include the page number.
+    validations:
+      required: true
