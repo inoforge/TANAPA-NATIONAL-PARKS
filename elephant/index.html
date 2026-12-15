@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ece3d1">
+  <title>Elephant · Tanzania National Parks (TANAPA)</title>
+  <meta name="description" content="Meet the African savanna elephant in Tanzania’s national parks. Explore its habitat, learn how it shapes the landscape and listen to a seven-minute field guide.">
+  <link rel="icon" href="../assets/emblem.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="../assets/fonts/bodoni.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="../assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="../assets/savanna.jpg">
+  <link rel="preload" as="image" href="../assets/elephant.webp">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('loading')</script>
+  <script src="story.js" defer></script>
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.55"/><path d="m16 16 5.7 5.7"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19.3 10c0 5.2-7.3 12-7.3 12S4.7 15.2 4.7 10a7.3 7.3 0 1 1 14.6 0Z"/><circle cx="12" cy="10" r="2.65"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M6.4 3.75a.8.8 0 0 1 1.2-.7l13.5 8.25a.8.8 0 0 1 0 1.4L7.6 20.95a.8.8 0 0 1-1.2-.7Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16"/></symbol>
+    <symbol id="icon-skip" viewBox="0 0 24 24"><path d="m14 1 4 4-4 4m4-4h-6a8.5 8.5 0 1 0 8.5 8.5"/></symbol>
+  </svg>
+
+  <main id="story">
+    <section id="elephant" class="hero" aria-labelledby="title">
+      <div class="drift">
+        <div class="stage">
+          <img class="plate scenery" src="../assets/savanna.jpg" width="2400" height="1357" fetchpriority="high" alt="An African savanna elephant walks through golden grass between acacia trees.">
+          <div class="headline">
+            <p class="label taxonomy">Loxodonta africana</p>
+            <h1 id="title" data-split aria-label="Elephant">Elephant</h1>
+          </div>
+          <div class="plate foreground" aria-hidden="true">
+            <img src="../assets/elephant.webp" width="1116" height="698" alt="" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation" class="nav">
+        <button class="nav-action label" data-panel="menu" aria-label="Menu" aria-haspopup="dialog">
+          <svg class="icon menu-icon" viewBox="0 0 28 16" aria-hidden="true"><path d="M0 4h28M0 12h28"/></svg>
+          <span>Menu</span>
+        </button>
+        <a href="../" class="masthead" aria-label="Tanzania National Parks, homepage">
+          Tanzania
+          <span>National Parks</span>
+        </a>
+        <button class="nav-action label" data-panel="search" aria-label="Search" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+          <span>Search</span>
+        </button>
+      </nav>
+
+      <button class="map-button label" data-panel="map" aria-haspopup="dialog">
+        <span class="pin"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg></span>
+        See on map
+        <svg class="icon arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+      </button>
+      <div class="melt" aria-hidden="true"></div>
+    </section>
+
+    <section id="africa" class="statement" aria-labelledby="statement-title">
+      <p class="label rust">Elephants in Africa</p>
+      <h2 id="statement-title" aria-label="The largest land animal on the planet">
+        <span class="line"><span data-split>The</span> <span class="round"><img src="../assets/acacias.jpg" width="360" height="360" alt=""></span> <span data-split>largest</span></span>
+        <span class="line"><span data-split>Land animal</span> <span class="round"><img src="../assets/sunset.jpg" width="360" height="360" alt=""></span> <span data-split>on</span></span>
+        <span class="line"><span data-split>The planet</span></span>
+      </h2>
+      <img class="emblem" src="../assets/emblem.svg" width="66" height="66" alt="">
+    </section>
+
+    <section id="facts" class="facts" aria-labelledby="facts-title">
+      <div class="facts-grid">
+        <div class="facts-lead">
+          <p class="label rust">Elephant</p>
+          <h2 id="facts-title" aria-label="Quick facts about elephant">
+            <span class="line" data-split>Quick</span>
+            <span class="line" data-split>Facts</span>
+            <span class="line" data-split>About</span>
+            <span class="line" data-split>Elephant</span>
+          </h2>
+          <button class="listen" data-panel="audio" aria-label="Play the 7-minute elephant audio guide" aria-haspopup="dialog">
+            <span class="play-badge">
+              <svg class="ticks" aria-hidden="true" viewBox="0 0 84 84"></svg>
+              <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+            </span>
+            <span class="label">7 minutes</span>
+          </button>
+        </div>
+        <div class="profile">
+          <p>In Tanzania’s woodlands, an African bush elephant can plant a tree simply by eating fruit. Seeds pass through its gut and land in a pile of dung, sometimes kilometres from the parent tree. In the dry season, elephants dig for water in sandy riverbeds, leaving pools for other animals. These habits make the elephant a keystone species.</p>
+          <dl class="fact-list">
+            <div><dt>Habitat</dt><dd>Woodland and savanna</dd></div>
+            <div><dt>Scientific name</dt><dd><i>Loxodonta africana</i></dd></div>
+            <div><dt>Adult weight</dt><dd>2,000 – 6,300 kg</dd></div>
+            <div><dt>IUCN status</dt><dd><a href="https://iucn.org/news/species/202103/african-elephant-species-now-endangered-and-critically-endangered-iucn-red-list" target="_blank" rel="noopener noreferrer" title="Read the IUCN assessment (opens in a new tab)">Endangered</a></dd></div>
+          </dl>
+        </div>
+        <div class="portrait">
+          <div class="portrait-pan">
+            <img src="../assets/portrait.jpg" width="900" height="1355" alt="An elephant in profile, its ivory tusk curving upwards against green foliage.">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="menu" aria-labelledby="menu-heading">
+    <div class="dialog-body">
+      <div class="bar">
+        <h2 class="label rust" id="menu-heading">Field guide</h2>
+        <button class="close" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <nav class="contents" aria-label="Elephant guide">
+        <a href="../" class="home">Tanzania National Parks</a>
+        <a href="#elephant">Elephant</a>
+        <a href="#africa">Elephants in Africa</a>
+        <a href="#facts">Quick facts</a>
+        <button data-panel="map">Park map</button>
+        <button data-panel="audio">Audio guide</button>
+      </nav>
+    </div>
+  </dialog>
+
+  <dialog id="search" aria-labelledby="search-heading">
+    <div class="dialog-body">
+      <div class="bar">
+        <h2 class="label rust" id="search-heading">Search the guide</h2>
+        <button class="close" aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <div class="search-field">
+        <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+        <input type="search" id="query" placeholder="Try “habitat” or “Tarangire”" aria-label="Search elephants, facts or parks" autocomplete="off" autofocus>
+      </div>
+      <p class="label rust" id="match-count" aria-live="polite"></p>
+      <div id="matches" class="contents"></div>
+    </div>
+  </dialog>
+
+  <dialog id="map" aria-labelledby="map-heading">
+    <div class="dialog-body">
+      <div class="bar">
+        <h2 class="label rust" id="map-heading">Elephants in Tanzania</h2>
+        <button class="close" aria-label="Close park map"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <div class="park-guide">
+        <div class="park-map" role="group" aria-label="Selected national parks in Tanzania">
+          <button style="left:57.38%;top:33.08%">Tarangire</button>
+          <button style="left:48.97%;top:20.46%" class="west">Serengeti</button>
+          <button style="left:48%;top:61.15%" class="west">Ruaha</button>
+          <button style="left:71.62%;top:65.23%">Nyerere</button>
+        </div>
+        <div class="park-info">
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="park-title"></h3>
+            <p id="park-description"></p>
+            <a href="/tanapa-national-parks/parks/tarangire/" id="park-link">Explore Tarangire</a>
+          </div>
+          <div class="park-arrows">
+            <button id="previous" aria-label="Previous park"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <span class="label" id="park-page"></span>
+            <button id="next" aria-label="Next park"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="audio" aria-labelledby="audio-heading">
+    <div class="dialog-body">
+      <div class="bar">
+        <h2 class="label rust" id="audio-heading">Elephant · Audio guide</h2>
+        <button class="close" aria-label="Close audio guide"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <div class="player">
+        <img width="80" height="80" src="../assets/sunset.jpg" alt="">
+        <h3>A path through the grass</h3>
+      </div>
+      <audio preload="none" src="../assets/elephant-guide.mp3"></audio>
+      <div class="progress">
+        <span id="current">0:00</span>
+        <input type="range" min="0" max="420" step="0.1" value="0" aria-label="Audio position" aria-valuetext="0:00 of 7:00">
+        <span>7:00</span>
+      </div>
+      <div class="controls">
+        <button id="rewind" aria-label="Back 15 seconds"><svg class="icon" aria-hidden="true"><use href="#icon-skip"/></svg>15</button>
+        <button id="toggle" aria-label="Play audio"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></button>
+        <button id="forward" aria-label="Forward 15 seconds"><svg class="icon" aria-hidden="true"><use href="#icon-skip"/></svg>15</button>
+      </div>
+      <p id="audio-message" role="status"></p>
+      <div class="bar">
+        <h4 class="label rust">Transcript</h4>
+        <span class="credit">AI narration</span>
+      </div>
+      <div class="transcript" tabindex="0" role="region" aria-label="Audio transcript and chapter links">
+        <!-- Chapters -->
+        <button class="chapter" data-time="0"><span>0:00</span>A path through the grass</button>
+        <p>On a dry morning in northern Tanzania, look for a path in the grass. It might be as wide as a footpath through a village, with a strip of bare earth polished smooth down the middle. Follow it with your eyes, towards the river.</p>
+        <p>The first thing you see might be a pair of ears moving above the grass. Then a grey back comes into view, and another, and another. A whole family of elephants has been walking in single file. Only now, as the path widens at the bank, can you see the little ones.</p>
+        <p>In Swahili, the word for elephant is tembo. Here in Tarangire National Park, the African savanna elephant is one of the architects of the landscape. Even that path has a story to tell. Think of how many feet, over how many seasons, it took to make it.</p>
+        <button class="chapter" data-time="62.62"><span>1:02</span>An elephant family</button>
+        <p>Look at the animals gathering by the water. Some are easy to tell apart. One has a notch in the outer edge of her left ear. Another has tusks that curve in slightly different directions. Researchers use details like these to recognise individuals, sometimes over decades.</p>
+        <p>At the heart of an elephant family are related females and their young. An experienced female, the matriarch, often leads the group. Her knowledge can be especially valuable in a difficult year, when the places where the family usually finds water have dried up.</p>
+        <p>Watch the calf as it tries to get down the steep bank. Its mother is close by, but so is an older sister. Young females help to care for calves, gaining experience long before they have young of their own.</p>
+        <p>Males gradually leave the family as they grow up. You may see a bull walking alone, or in the company of other males. Younger bulls can learn a great deal by travelling with older ones.</p>
+        <button class="chapter" data-time="140.38"><span>2:20</span>A drink at the river</button>
+        <p>At the water’s edge, take a moment to watch an elephant drink. The tip of the trunk dips below the surface. There is a pause. Then the elephant curls its trunk upwards, opens its mouth and pours the water in.</p>
+        <p>Now look at the calf. A young elephant can take months to master that sequence. At first, a calf may simply kneel down and put its mouth straight into the water.</p>
+        <p>An elephant’s trunk is an extension of its nose and upper lip. It has no bones. Thousands of bundles of muscle work together to bend it, stretch it, shorten it, or twist it. At the very tip are two small projections, a little like fingers.</p>
+        <p>Those fingers can pick up a single seed pod. A little further up, the same trunk can wrap around a branch and pull it down. And when the trunk rises and turns towards a breeze, the elephant is sampling the air for scents carried from far away.</p>
+        <button class="chapter" data-time="212.75"><span>3:32</span>Listening to the herd</button>
+        <p>Imagine closing your eyes for a minute beside that river. You might hear water splashing, the snap of a branch, or the steady sound of grass being torn up by the roots. Listen for something deeper, too.</p>
+        <p>Elephants make a low, rolling rumble. Some of the sound is so low that it falls below the range of human hearing. Under the right conditions, a call can carry for kilometres. A family spread out across the woodland can keep in touch even when the animals are out of sight of one another.</p>
+        <p>At close quarters, watch for a different kind of exchange. One elephant reaches out and gently touches another with the tip of its trunk. When two groups meet after time apart, a greeting can become a noisy affair, with flapping ears, raised trunks and a chorus of calls.</p>
+        <button class="chapter" data-time="276.63"><span>4:36</span>A landscape shaped by elephants</button>
+        <p>By afternoon the family has moved away from the bank. Look at the ground they have left behind. A round footprint in the mud holds a little pool of water. Beside it, a broken branch puts fresh leaves within reach of a much smaller animal.</p>
+        <p>Further along the path, a pile of elephant dung is already attracting beetles. Some will roll a ball of dung away and bury it. In the process, they return nutrients to the soil.</p>
+        <p>There may be seeds in that dung, too. An elephant can eat fruit in one patch of woodland and deposit the seeds many kilometres away. If the rain comes at the right time, a new tree may start its life far from the tree that bore the fruit.</p>
+        <p>These are some of the reasons ecologists call the elephant a keystone species. The way elephants feed, move and use water shapes the lives of many other species around them.</p>
+        <button class="chapter" data-time="346.72"><span>5:46</span>Room to move</button>
+        <p>When the rains return to Tarangire, water collects in shallow pools across the plains. Fresh grass appears. Many animals can now travel well beyond the river, and some of their paths take them outside the national park.</p>
+        <p>On a map, the park has a clear boundary. On the ground, an old elephant path may lead straight to a field of maize. For a farmer, one night of feeding by a herd can mean the loss of a season’s harvest.</p>
+        <p>Keeping routes open between feeding grounds and water takes cooperation. Communities, park staff and researchers work together to understand where elephants travel and to find ways to protect both crops and wildlife.</p>
+        <p>If you are lucky enough to watch a family on the move, give them space and follow your guide’s advice. Leave the path open, even when the last adult seems to have passed. There may still be a small pair of ears coming through the grass.</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
