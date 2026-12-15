@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# macOS and Windows
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Editors and IDEs
+.idea/
+.vscode/
+.vs/
+*.iml
+*.swp
+*.swo
+*~
+
+# Temporary output. dist/ is the tracked source website.
+/build/
+/out/
+/_site/
+/.pages-build/
+/tmp/
+/temp/
+*.tmp
+*.log
