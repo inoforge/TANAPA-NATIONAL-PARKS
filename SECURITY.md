@@ -26,6 +26,6 @@ Use the [park data fix form](https://github.com/inoforge/tanapa-national-parks/i
 
 ## Copyright and photo credits
 
-For a public credit correction, use the [bug report](https://github.com/inoforge/tanapa-national-parks/issues/new?template=bug_report.yml). Identify the page and asset, creator, original source, licence and requested change. See the [rights notice and credit table](NOTICE.md).
+For a public credit correction, use the [photo credit template](https://github.com/inoforge/tanapa-national-parks/issues/new?template=photo_credit.md). Identify the page and asset, creator, original source, licence and requested change. See the [rights notice and credit table](NOTICE.md).
 
 For a confidential rights concern or removal request, [request private contact](#request-private-contact) before supplying evidence. Keep personal information and proof of ownership out of public issues. Rights holders can also use [GitHub’s formal copyright process](https://docs.github.com/en/site-policy/content-removal-policies/guide-to-submitting-a-dmca-takedown-notice) for content hosted on GitHub.

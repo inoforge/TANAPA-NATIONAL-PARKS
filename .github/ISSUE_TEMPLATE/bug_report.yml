@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a broken link, site problem or public photo credit correction.
+description: Report a broken link, display issue or other site problem.
 title: "[Bug] "
 labels: ["bug"]
 body:
@@ -16,7 +16,6 @@ body:
         - Display, navigation or animation
         - Map, search or audio
         - Accessibility
-        - Photo credit or attribution
         - Build or deployment
         - Other
     validations:
@@ -32,14 +31,14 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: For a broken link, give the link text and destination. For a photo, describe the image or give its filename.
+      description: For a broken link, give the link text and destination.
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
       label: What happened and what did you expect?
-      description: For credit corrections, include the creator, original source, licence and requested wording.
+      description: Describe the actual result and the behaviour you expected.
     validations:
       required: true
   - type: textarea

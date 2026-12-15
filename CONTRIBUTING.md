@@ -1,6 +1,6 @@
 # Contributing to the Tanzania parks guide
 
-For a correction, use the [park data form](https://github.com/inoforge/tanapa-national-parks/issues/new?template=park_data_fix.yml). For a broken link, display problem or missing photo credit, use the [bug form](https://github.com/inoforge/tanapa-national-parks/issues/new?template=bug_report.yml). Follow the [security and reporting guide](SECURITY.md) for sensitive reports and the [code of conduct](CODE_OF_CONDUCT.md) in all discussions.
+Choose the [park data form](https://github.com/inoforge/tanapa-national-parks/issues/new?template=park_data_fix.yml), [bug form](https://github.com/inoforge/tanapa-national-parks/issues/new?template=bug_report.yml) or [photo credit template](https://github.com/inoforge/tanapa-national-parks/issues/new?template=photo_credit.md) for a public report. Follow the [security and reporting guide](SECURITY.md) for sensitive reports and the [code of conduct](CODE_OF_CONDUCT.md) in all discussions.
 
 ## Preview a change
 
