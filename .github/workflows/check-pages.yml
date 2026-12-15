@@ -1,0 +1,26 @@
+name: Check GitHub Pages build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the GitHub Pages site
+        run: python3 scripts/build-pages.py "$RUNNER_TEMP/tanapa-national-parks"
+      - name: Check both hosting paths and copied assets
+        run: python3 scripts/check-pages.py "$RUNNER_TEMP/tanapa-national-parks"
+      - name: Ensure the source site is unchanged
+        run: git diff --exit-code -- dist/
