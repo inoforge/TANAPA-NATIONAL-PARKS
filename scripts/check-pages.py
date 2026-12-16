@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 SOURCE = Path(__file__).resolve().parents[1] / "dist"
-PREFIX = "/tanapa-national-parks/"
+PREFIX = "/TANAPA-NATIONAL-PARKS/"
 HOST = "https://inoforge.github.io"
 SECTIONS = {"wildlife", "attractions", "activities", "accommodation", "getting-there"}
 

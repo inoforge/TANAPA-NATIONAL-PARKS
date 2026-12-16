@@ -5,7 +5,7 @@ import re
 import shutil
 
 SOURCE = Path(__file__).resolve().parents[1] / "dist"
-PREFIX = "/tanapa-national-parks"
+PREFIX = "/TANAPA-NATIONAL-PARKS"
 HOST = "https://inoforge.github.io" + PREFIX
 ATTR = re.compile(r"""(\b(?:src|href)=["'])/(?!/)""")
 JS_ROUTE = re.compile(r"""(['"])/(?:parks/|elephant/|#|\?animal=)""")
@@ -20,7 +20,6 @@ def build(output):
         dest.parent.mkdir(parents=True, exist_ok=True)
         if src.suffix == ".html":
             html = ATTR.sub(lambda m: m[1] + PREFIX + "/", src.read_text(encoding="utf-8"))
-            html = html.replace("https://tanzania-parks-wildlife.the-coolking.chatgpt.site/assets/", HOST + "/assets/")
             html = html.replace('property="og:image" content="assets/', 'property="og:image" content="' + HOST + '/assets/')
             dest.write_text(html, encoding="utf-8")
         elif src.suffix == ".js":

@@ -1,5 +1,7 @@
 # Contributing to the Tanzania parks guide
 
+Inolex Technologies Company Limited maintains this repository and handles reports through the channels below.
+
 Choose the [park data form](https://github.com/inoforge/tanapa-national-parks/issues/new?template=park_data_fix.yml), [bug form](https://github.com/inoforge/tanapa-national-parks/issues/new?template=bug_report.yml) or [photo credit template](https://github.com/inoforge/tanapa-national-parks/issues/new?template=photo_credit.md) for a public report. Follow the [security and reporting guide](SECURITY.md) for sensitive reports and the [code of conduct](CODE_OF_CONDUCT.md) in all discussions.
 
 ## Preview a change
@@ -48,6 +50,6 @@ The check compares the file lists and copied assets, verifies `.nojekyll`, and c
 
 Review `git status --short` and `git diff --check`. Include only your intended changes and keep generated publishing files out of `main`. Target `main`, explain the change, link sources and report which checks passed. For visual changes, include narrow and wide screenshots and try keyboard navigation and reduced motion.
 
-The [GitHub Actions workflow](.github/workflows/check-pages.yml) checks pull requests and pushes to `main`. Maintainers publish separately using the [hosting instructions](README.md#hosting).
+The [GitHub Actions workflow](.github/workflows/ci.yml) checks pull requests and pushes to `main`. Maintainers publish separately using the [hosting instructions](README.md#hosting).
 
 Contribute only material you have the right to submit. Original code contributions use the [MIT License](LICENSE). State the applicable permissions and attribution for guide text and media in your pull request.

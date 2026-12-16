@@ -2,7 +2,7 @@
 
 Tanzania National Parks is a static visitor guide to all 21 national parks in Tanzania.
 
-It helps visitors compare parks, learn about wildlife, and find practical details for planning a trip.
+Inolex Technologies Company Limited maintains the guide so visitors can compare parks, learn about wildlife, and find practical details for planning a trip.
 
 ## Features
 
@@ -20,7 +20,7 @@ It helps visitors compare parks, learn about wildlife, and find practical detail
 | `dist/home.css` and `dist/park.css` | Site and park guide styling |
 | `dist/elephant/` and `dist/assets/` | Illustrated story, audio player, photos, maps, fonts, and credits |
 | `scripts/build-pages.py` and `scripts/check-pages.py` | Python standard-library build and validation scripts |
-| `.github/workflows/check-pages.yml` | GitHub Actions build checks on pull requests and pushes to `main` |
+| `.github/workflows/ci.yml` | GitHub Actions build checks on pull requests and pushes to `main` |
 
 ## Local setup
 
@@ -42,7 +42,7 @@ python3 scripts/check-pages.py "$pages_build"
 
 ## Hosting
 
-The [live GitHub Pages guide](https://inoforge.github.io/TANAPA-NATIONAL-PARKS/) is served from the `gh-pages` branch. The [ChatGPT Sites version](https://tanzania-parks-wildlife.the-coolking.chatgpt.site/) serves `dist/` at the domain root. See the [contributing guide](CONTRIBUTING.md) for the Pages publishing workflow.
+The [live GitHub Pages guide](https://inoforge.github.io/TANAPA-NATIONAL-PARKS/) is served from the `gh-pages` branch. See the [contributing guide](CONTRIBUTING.md) for the Pages publishing workflow.
 
 ## Screenshots / Demo
 

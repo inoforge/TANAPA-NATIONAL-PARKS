@@ -1,5 +1,7 @@
 # Security and reporting
 
+Inolex Technologies Company Limited maintains this repository and handles reports through the channels below.
+
 This repository maintains an independent visitor guide. Reports about this project go to its maintainers. For park emergencies, visitor safety or bookings, contact the relevant park or [Tanzania National Parks](https://www.tanzaniaparks.go.tz/) directly.
 
 ## Security vulnerabilities
