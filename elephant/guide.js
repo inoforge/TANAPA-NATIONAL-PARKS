@@ -23,7 +23,7 @@
     one('#park-title').textContent = markers[currentPark].textContent + ' National Park';
     one('#park-description').textContent = parks[currentPark];
     const name = markers[currentPark].textContent;
-    one('#park-link').href = '/tanapa-national-parks/parks/' + name.toLowerCase() + '/';
+    one('#park-link').href = '/TANAPA-NATIONAL-PARKS/parks/' + name.toLowerCase() + '/';
     one('#park-link').textContent = 'Explore ' + name;
     one('#park-page').textContent = '0' + (currentPark + 1) + ' / 0' + markers.length;
   }

@@ -3,7 +3,7 @@
   const $ = (q,root=document) => root.querySelector(q);
   const $$ = (q,root=document) => [...root.querySelectorAll(q)];
   const guide=document.body.dataset.guide;
-  const guidePath=id=>'/tanapa-national-parks/parks/'+id+'/';
+  const guidePath=id=>'/TANAPA-NATIONAL-PARKS/parks/'+id+'/';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ease = 'cubic-bezier(.19,.72,.2,1)';
   const icon = id => '<svg aria-hidden="true" class="icon"><use href="#'+id+'"/></svg>';
@@ -255,7 +255,7 @@
   function visit(section){
     close();
     const target=document.getElementById(section);
-    if(!target){location.assign('/tanapa-national-parks/#'+section);return}
+    if(!target){location.assign('/TANAPA-NATIONAL-PARKS/#'+section);return}
     target.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
     history.pushState(null,'','#'+section);
   }
@@ -325,11 +325,11 @@
   const entries=[
     {name:'All national parks',category:'Directory',keywords:'Tanzania map parks locations',action:()=>open('directory')},
     ...localSections,
-    {name:'Elephant story',category:'Audio guide',keywords:'listen audio 7 minute field guide tembo',action:()=>location.assign('/tanapa-national-parks/elephant/')},
+    {name:'Elephant story',category:'Audio guide',keywords:'listen audio 7 minute field guide tembo',action:()=>location.assign('/TANAPA-NATIONAL-PARKS/elephant/')},
     {name:'Plan your visit',category:'Travel',keywords:'fees cost reservations rates camping park rules permits seasons when weather accommodation bookings tariffs entry',action:()=>visit('visit')},
-    {name:'Wildlife',category:'Field guide',keywords:'animals nature',action:()=>guide?location.assign('/tanapa-national-parks/#wildlife'):visit('wildlife')},
+    {name:'Wildlife',category:'Field guide',keywords:'animals nature',action:()=>guide?location.assign('/TANAPA-NATIONAL-PARKS/#wildlife'):visit('wildlife')},
     {name:'Conservation',category:'TANAPA',keywords:'wildlife routes communities protection',action:()=>visit('conservation')},
-    ...wildlife.map((a,i)=>({name:a.name,category:'Wildlife',keywords:[a.text,a.sw,a.species,a.habitat].join(' '),action:()=>{if(guide)location.assign('/tanapa-national-parks/?animal='+i+'#wildlife');else{showAnimal(i);visit('wildlife')}}})),
+    ...wildlife.map((a,i)=>({name:a.name,category:'Wildlife',keywords:[a.text,a.sw,a.species,a.habitat].join(' '),action:()=>{if(guide)location.assign('/TANAPA-NATIONAL-PARKS/?animal='+i+'#wildlife');else{showAnimal(i);visit('wildlife')}}})),
     ...parks.map(p=>({name:p.name,category:'National park',keywords:parkKeywords(p),action:guidePath(p.id)}))
   ];
   function find(){
