@@ -1,6 +1,6 @@
 # Tanzania National Parks
 
-**[Visit the website on GitHub Pages ↗](https://inoforge.github.io/tanapa-national-parks/)** · [Open on ChatGPT Sites](https://tanzania-parks-wildlife.the-coolking.chatgpt.site/)
+**[Visit the website on GitHub Pages ↗](https://inoforge.github.io/tanapa-national-parks/)** · [Open on inolex Sites](https://tanzania-parks-wildlife.the-coolking.chatgpt.site/)
 
 Explore Tanzania’s 21 national parks through photography, an interactive map and a narrated elephant story. Each park guide covers wildlife, attractions, activities, accommodation and how to get there.
 
