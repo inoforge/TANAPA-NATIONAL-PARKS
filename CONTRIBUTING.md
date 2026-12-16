@@ -39,17 +39,32 @@ Run these commands from the repository root in a second terminal. The builder re
 
 ```sh
 preview="$(mktemp -d)"
-python3 scripts/build-pages.py "$preview/tanapa-national-parks"
-python3 scripts/check-pages.py "$preview/tanapa-national-parks"
+python3 scripts/build-pages.py "$preview/TANAPA-NATIONAL-PARKS"
+python3 scripts/check-pages.py "$preview/TANAPA-NATIONAL-PARKS"
 python3 -m http.server 8001 --bind 127.0.0.1 --directory "$preview"
 ```
 
-The check compares the file lists and copied assets, verifies `.nojekyll`, and checks local HTML links, section anchors, sharing images and selected JavaScript routes. It checks the source site and the generated site offline. Visit [the Pages preview](http://127.0.0.1:8001/tanapa-national-parks/), follow a park link, refresh the nested page and return home. Stop the server with Ctrl+C.
+The check compares the file lists and copied assets, verifies `.nojekyll`, and checks local HTML links, section anchors, sharing images and selected JavaScript routes. It checks the source site and the generated site offline. Visit [the Pages preview](http://127.0.0.1:8001/TANAPA-NATIONAL-PARKS/), follow a park link, refresh the nested page and return home. Stop the server with Ctrl+C.
 
 ## Submit a pull request
 
 Review `git status --short` and `git diff --check`. Include only your intended changes and keep generated publishing files out of `main`. Target `main`, explain the change, link sources and report which checks passed. For visual changes, include narrow and wide screenshots and try keyboard navigation and reduced motion.
 
-The [GitHub Actions workflow](.github/workflows/ci.yml) checks pull requests and pushes to `main`. Maintainers publish separately using the [hosting instructions](README.md#hosting).
+The [GitHub Actions workflow](.github/workflows/ci.yml) checks pull requests and pushes to `main`. Publishing to GitHub Pages is a separate step.
 
 Contribute only material you have the right to submit. Original code contributions use the [MIT License](LICENSE). State the applicable permissions and attribution for guide text and media in your pull request.
+
+## Publish to GitHub Pages
+
+GitHub Pages serves the root of `gh-pages`. After checking the build on `main`, use a separate worktree to review the generated files.
+
+```sh
+git fetch origin gh-pages
+git worktree add --detach ../tanapa-pages origin/gh-pages
+python3 scripts/build-pages.py ../tanapa-pages
+git -C ../tanapa-pages status --short
+```
+
+If the publishing worktree already exists, check that it is clean and up to date before rebuilding there. Review the changes and remove obsolete generated files from the publishing worktree. Commit the reviewed changes there and run `git -C ../tanapa-pages push origin HEAD:gh-pages`.
+
+The project path is case-sensitive. After deployment, open [the homepage](https://inoforge.github.io/TANAPA-NATIONAL-PARKS/), select Arusha from the directory and refresh [the Arusha guide](https://inoforge.github.io/TANAPA-NATIONAL-PARKS/parks/arusha/). If the repository name changes, match the prefix in both Python scripts to the new Pages URL, update previews and links, and publish a fresh build.

@@ -12,7 +12,7 @@ Check the applicable items. Explain any skipped checks and include screenshots f
 
 - [ ] Previewed the affected pages with `dist/` as the web root.
 - [ ] Built a fresh copy with `python3 scripts/build-pages.py <directory>` and ran `python3 scripts/check-pages.py <directory>` against it.
-- [ ] Checked nested links, navigation and assets under `/tanapa-national-parks/`.
+- [ ] Checked nested links, navigation and assets under `/TANAPA-NATIONAL-PARKS/`.
 - [ ] Compared the guide, directory and `dist/field.js` for consistency.
 - [ ] Checked the layout on narrow and wide screens, keyboard navigation and reduced motion.
 - [ ] Updated visible credits and `NOTICE.md` for any new or replaced media.

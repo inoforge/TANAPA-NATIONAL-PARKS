@@ -12,7 +12,7 @@ body:
     id: park
     attributes:
       label: Park and affected page
-      placeholder: "Serengeti — https://inoforge.github.io/tanapa-national-parks/parks/serengeti/"
+      placeholder: "Serengeti — https://inoforge.github.io/TANAPA-NATIONAL-PARKS/parks/serengeti/"
     validations:
       required: true
   - type: dropdown
